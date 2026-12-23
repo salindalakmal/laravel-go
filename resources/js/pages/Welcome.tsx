@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import { GoArtwork } from '../welcome/artwork';
 
 interface Props {
@@ -13,55 +14,52 @@ export default function Welcome({ laravelVersion }: Props) {
                         <div className="relative z-10 flex-1 rounded-br-lg rounded-bl-lg bg-white p-6 pb-6 text-[13px] leading-[20px] shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] lg:rounded-tl-lg lg:rounded-br-none lg:px-20 lg:pt-14 lg:pb-10 dark:bg-[#161615] dark:text-[#EDEDEC] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d]">
                             <LaravelWordmark className="mb-6 h-[18px] w-auto text-zinc-900 dark:text-[#EDEDEC]" />
 
-                            <h1 className="mb-1 font-medium">Let&apos;s get started</h1>
+                            <h1 className="mb-1 font-medium">Atlas — your AI knowledge base</h1>
                             <p className="mb-2 text-[#706f6c] dark:text-[#A1A09A]">
-                                With so many options available to you,
-                                <br /> we suggest you start with the following:
+                                Turn the notes and documents you already trust into a private assistant. Here&apos;s how
+                                it works:
                             </p>
 
                             <ul className="mb-4 flex flex-col lg:mb-6">
                                 <li className="relative flex items-center gap-4 py-2 before:absolute before:top-1/2 before:bottom-0 before:left-[0.4rem] before:border-l before:border-[#e3e3e0] dark:before:border-[#3E3E3A]">
                                     <TimelineDot />
                                     <span>
-                                        Read the
-                                        <a
-                                            href="https://laravel.com/go/docs"
-                                            target="_blank"
-                                            rel="noreferrer"
-                                            className="ml-1 inline-flex items-center space-x-1 font-medium text-zinc-900 underline underline-offset-4 hover:text-black dark:text-[#EDEDEC] dark:hover:text-white"
-                                        >
-                                            <span>Documentation</span>
-                                            <ArrowIcon />
-                                        </a>
+                                        Add documents by pasting Markdown or uploading a
+                                        <span className="ml-1 font-medium text-zinc-900 dark:text-[#EDEDEC]">
+                                            .md or .txt
+                                        </span>
+                                        file.
                                     </span>
                                 </li>
                                 <li className="relative flex items-center gap-4 py-2 before:absolute before:top-0 before:bottom-1/2 before:left-[0.4rem] before:border-l before:border-[#e3e3e0] dark:before:border-[#3E3E3A]">
                                     <TimelineDot />
                                     <span>
-                                        Explore
-                                        <a
-                                            href="https://laravel.com/go"
-                                            target="_blank"
-                                            rel="noreferrer"
-                                            className="ml-1 inline-flex items-center space-x-1 font-medium text-zinc-900 underline underline-offset-4 hover:text-black dark:text-[#EDEDEC] dark:hover:text-white"
-                                        >
-                                            <span>Laravel Go</span>
-                                            <ArrowIcon />
-                                        </a>
+                                        Atlas splits your content into searchable chunks and embeds them in the
+                                        background.
                                     </span>
+                                </li>
+                                <li className="relative flex items-center gap-4 py-2 before:absolute before:top-0 before:bottom-1/2 before:left-[0.4rem] before:border-l before:border-[#e3e3e0] dark:before:border-[#3E3E3A]">
+                                    <TimelineDot />
+                                    <span>Ask a question in chat and get answers grounded in your own documents.</span>
                                 </li>
                             </ul>
 
-                            <ul className="flex gap-3 text-sm leading-normal">
+                            <ul className="flex flex-wrap items-center gap-3 text-sm leading-normal">
                                 <li>
-                                    <a
-                                        href="https://cloud.laravel.com"
-                                        target="_blank"
-                                        rel="noreferrer"
+                                    <Link
+                                        href="/login"
                                         className="inline-block rounded-sm border border-black bg-[#1b1b18] px-5 py-1.5 text-sm leading-normal text-white hover:border-black hover:bg-black dark:border-[#eeeeec] dark:bg-[#eeeeec] dark:text-[#1C1C1A] dark:hover:border-white dark:hover:bg-white"
                                     >
-                                        Deploy now
-                                    </a>
+                                        Log in
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href="/register"
+                                        className="inline-block rounded-sm border border-[#e3e3e0] px-5 py-1.5 text-sm leading-normal font-medium text-zinc-900 hover:border-zinc-900 dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:hover:border-[#EDEDEC]"
+                                    >
+                                        Create account
+                                    </Link>
                                 </li>
                             </ul>
 
@@ -89,21 +87,6 @@ function TimelineDot() {
                 <span className="h-1.5 w-1.5 rounded-full bg-[#dbdbd7] dark:bg-[#3E3E3A]" />
             </span>
         </span>
-    );
-}
-
-function ArrowIcon() {
-    return (
-        <svg
-            width="10"
-            height="11"
-            viewBox="0 0 10 11"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-2.5 w-2.5"
-        >
-            <path d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001" stroke="currentColor" strokeLinecap="square" />
-        </svg>
     );
 }
 

@@ -1,4 +1,48 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Atlas — AI Knowledge Base
+
+Atlas is a private AI knowledge base built on Laravel for Go, Inertia v3, React, TypeScript, and Tailwind CSS.
+
+- Register or log in; every document and conversation is scoped to its owner.
+- Add documents by pasting Markdown/text or uploading a `.md` / `.txt` file.
+- A queued job splits each document into paragraph-aligned chunks (1,200 runes with 150-rune overlap) and embeds them with `AI_EMBEDDINGS_PROVIDER` (1,024 dimensions).
+- Chat streams answers over SSE. The `knowledge-base` agent searches the signed-in user's chunks with the `search_knowledge_base` tool before answering, and conversations are persisted in `agent_conversations`.
+- Embeddings are stored as text in `document_chunks.embedding` and ranked with cosine similarity in Go, so the app does not require the `pgvector` extension. Add pgvector and a vector index later if your library grows large enough to need ANN search.
+
+## Running the app
+
+1. Configure AI providers in `.env`:
+
+   ```dotenv
+   AI_PROVIDER=laravel-cloud
+   AI_EMBEDDINGS_PROVIDER=laravel-cloud
+   LARAVEL_CLOUD_MODEL_GATEWAY_API_KEY=your-gateway-key
+   LARAVEL_CLOUD_EMBEDDING_DIMENSIONS=1024
+   ```
+
+   OpenAI, Gemini, and Anthropic keys are also supported by the framework; set `AI_PROVIDER` / `AI_EMBEDDINGS_PROVIDER` and the matching key.
+
+2. Prepare the database and frontend:
+
+   ```shell
+   laravel migrate
+   npm install
+   npm run build
+   ```
+
+3. Start the server and a queue worker (document indexing runs in the background):
+
+   ```shell
+   laravel serve
+   laravel queue:work
+   ```
+
+4. Run checks:
+
+   ```shell
+   go test ./...
+   npm run check
+   npm run build
+   ```
 
 ## About Laravel
 
